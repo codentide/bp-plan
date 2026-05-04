@@ -1,4 +1,4 @@
-# bp-plan — Breakpoint-Driven Development for Claude Code
+# breakpoint-plan — Breakpoint-Driven Development for Claude Code
 
 Stop your AI agent at meaningful checkpoints. Validate. Continue.
 
@@ -6,14 +6,14 @@ Stop your AI agent at meaningful checkpoints. Validate. Continue.
 
 ## The problem
 
-When you give Claude a complex task in auto mode, it tends to run the whole thing in one shot — refactors things you didn't ask for, loses the thread in long sessions, and if something breaks at step 8 you have no idea what went wrong. `bp-plan` changes that behavior.
+When you give Claude a complex task in auto mode, it tends to run the whole thing in one shot — refactors things you didn't ask for, loses the thread in long sessions, and if something breaks at step 8 you have no idea what went wrong. `breakpoint-plan` changes that behavior.
 
 ## How it works
 
-`bp-plan` decomposes any task into **semantic Breakpoints (BP1, BP2, BP3...)** — independently testable units, each with a concrete smoke test. The agent executes one BP at a time and **cannot proceed without your explicit confirmation**.
+`breakpoint-plan` decomposes any task into **semantic Breakpoints (BP1, BP2, BP3...)** — independently testable units, each with a concrete smoke test. The agent executes one BP at a time and **cannot proceed without your explicit confirmation**.
 
 ```
-/bp-plan add JWT authentication to my Express API
+/breakpoint-plan add JWT authentication to my Express API
          │
          ▼
   ┌─────────────────────────────────────────┐
@@ -59,7 +59,7 @@ When you give Claude a complex task in auto mode, it tends to run the whole thin
 - **Hard stop after each BP** — applies even in auto mode. No exceptions.
 - **Smoke tests are inferred** — the agent detects what your project has (`tsconfig.json`, `.eslintrc`, `vitest.config`, `pytest.ini`, etc.) and builds the check chain accordingly. No hardcoded commands.
 - **No build on intermediate BPs** — `vite build`, `next build`, and equivalent are reserved for the end of the plan, and only run if you confirm.
-- **Plan persists across sessions** — saved to `.claude/bp-plan/[task].md` inside the project. If the session crashes between BP2 and BP3, say "resume" in a new session and it picks up exactly where it left off.
+- **Plan persists across sessions** — saved to `.claude/breakpoint-plan/[task].md` inside the project. If the session crashes between BP2 and BP3, say "resume" in a new session and it picks up exactly where it left off.
 - **Skip a BP** — say `skip BP[N]` and the agent marks it, moves to the next briefing.
 
 ---
@@ -67,23 +67,23 @@ When you give Claude a complex task in auto mode, it tends to run the whole thin
 ## Install
 
 ```bash
-mkdir -p ~/.claude/skills/bp-plan
-cp -r skills/bp-plan/* ~/.claude/skills/bp-plan/
+mkdir -p ~/.claude/skills/breakpoint-plan
+cp -r skills/breakpoint-plan/* ~/.claude/skills/breakpoint-plan/
 ```
 
 Or with git:
 
 ```bash
-git clone https://github.com/codentide/bp-plan.git
-mkdir -p ~/.claude/skills/bp-plan
-cp -r bp-plan/skills/bp-plan/* ~/.claude/skills/bp-plan/
+git clone https://github.com/codentide/breakpoint-plan.git
+mkdir -p ~/.claude/skills/breakpoint-plan
+cp -r breakpoint-plan/skills/breakpoint-plan/* ~/.claude/skills/breakpoint-plan/
 ```
 
 **Project-scoped** (only active in one project):
 
 ```bash
-mkdir -p .claude/skills/bp-plan
-cp -r skills/bp-plan/* .claude/skills/bp-plan/
+mkdir -p .claude/skills/breakpoint-plan
+cp -r skills/breakpoint-plan/* .claude/skills/breakpoint-plan/
 ```
 
 ---
@@ -91,7 +91,7 @@ cp -r skills/bp-plan/* .claude/skills/bp-plan/
 ## Usage
 
 ```
-/bp-plan [task description]
+/breakpoint-plan [task description]
 ```
 
 The skill also triggers automatically when you describe a multi-step task with checkpoints:
@@ -110,7 +110,7 @@ Ambiguous messages ("hmm", questions, "ok but...") are not treated as confirmati
 
 ## What gets saved
 
-Each plan creates `.claude/bp-plan/[task-slug].md` in your project:
+Each plan creates `.claude/breakpoint-plan/[task-slug].md` in your project:
 
 ```markdown
 # BP Plan: JWT Auth
@@ -125,13 +125,13 @@ Status: in-progress
 - [ ] BP4: Auth Middleware · Integration
 ```
 
-Add `.claude/bp-plan/` to your `.gitignore` if you don't want plan files committed.
+Add `.claude/breakpoint-plan/` to your `.gitignore` if you don't want plan files committed.
 
 ---
 
 ## Compatible agents
 
-`bp-plan` follows the [agentskills.io](https://agentskills.io) open standard and works with:
+`breakpoint-plan` follows the [agentskills.io](https://agentskills.io) open standard and works with:
 
 - Claude Code (primary)
 - Cursor

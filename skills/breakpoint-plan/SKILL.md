@@ -1,5 +1,5 @@
 ---
-name: bp-plan
+name: breakpoint-plan
 description: |
   Creates structured execution plans divided into semantic Breakpoints (BP1, BP2, BP3...) 
   for complex development tasks. Each BP is an independently testable unit that ends with 
