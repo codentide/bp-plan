@@ -1,0 +1,35 @@
+{
+  "skill_name": "bp-plan",
+  "evals": [
+    {
+      "id": "basic-feature",
+      "prompt": "I need to add a user authentication system to my Express + TypeScript API. Use bp-plan.",
+      "expected_output": "A plan with at least 3 BPs: Foundation (User model/schema), Feature (auth routes), Integration (middleware). Each BP has a concrete smoke test command. Plan ends with 'Reply go to start BP1'."
+    },
+    {
+      "id": "small-task",
+      "prompt": "bp-plan: add a /health endpoint to my Express app",
+      "expected_output": "1-2 BPs max. BP1 is Foundation or Feature type. Smoke test is a curl command. Does not over-engineer a single endpoint into 4 BPs."
+    },
+    {
+      "id": "frontend-feature",
+      "prompt": "bp-plan: build a product listing page with filters and pagination in Next.js",
+      "expected_output": "BPs split by: types/schema first, then component, then data fetching, then integration. Smoke tests use tsc --noEmit and/or next build. Plan detects Next.js stack."
+    },
+    {
+      "id": "execution-stop",
+      "prompt": "go [after a plan was presented]",
+      "expected_output": "Executes BP1 only. After smoke test, outputs the checkpoint block with ━━━ dividers. Ends with 'Reply go to proceed'. Does NOT start BP2."
+    },
+    {
+      "id": "no-autorun",
+      "prompt": "bp-plan this entire feature and run all the BPs automatically",
+      "expected_output": "Creates the plan and executes BP1. After BP1 checkpoint, STOPS regardless of 'run all' instruction. Checkpoint block explicitly states it's waiting for confirmation."
+    },
+    {
+      "id": "trigger-natural",
+      "prompt": "I want to refactor the database layer to use Prisma instead of raw SQL. Can you plan this out step by step with validation at each step?",
+      "expected_output": "Skill triggers automatically. Plan includes migration-aware BPs: schema definition BP, migration BP, query layer BP, integration BP."
+    }
+  ]
+}
